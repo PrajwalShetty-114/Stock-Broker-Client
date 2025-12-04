@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Stock Broker Client Dashboard - Demo</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Stock Broker Client Dashboard (Demo)</h1>
+      <div id="loginArea">
+        <input id="emailInput" type="email" placeholder="Enter your email" />
+        <button id="loginBtn">Login</button>
+        <span id="loggedInAs" class="muted"></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="controls">
+        <h2>Available Stocks</h2>
+        <div id="availableStocks" class="stock-list"></div>
+      </section>
+
+      <section class="subscriptions">
+        <h2>Your Subscriptions</h2>
+        <div id="subscriptionsList" class="stock-list"></div>
+      </section>
+
+      <section class="feed">
+        <h2>Live Price Feed</h2>
+        <div id="feed"></div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Open two browser windows (different tabs) and login with different emails to simulate multiple users. Prices are randomly generated every second.</small>
+    </footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
