@@ -1,27 +1,252 @@
-/* styles.css - simple layout */
 :root {
-  font-family: Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: #111;
-  background: #f6f8fb;
+    --bg-color: #f6f8fb;
+    --card-bg-color: #ffffff;
+    --text-color: #111111;
+    --muted-text-color: #666666;
+    --border-color: #f0f0f0;
+    --shadow-color: rgba(0, 0, 0, 0.06);
+    --primary-color: #0b76ef;
+    --primary-text-color: #ffffff;
+    --secondary-color: #dddddd;
+    --secondary-text-color: #333333;
 }
-body { margin: 0; padding: 20px; }
-.container { max-width: 980px; margin: 0 auto; }
-header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
-h1 { margin: 0; font-size: 20px; }
-.muted { color: #666; margin-left: 8px; font-size: 14px; }
-main { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
-.controls, .subscriptions { background: #fff; padding: 12px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
-.feed { grid-column: 1 / -1; background: #fff; padding: 12px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.06); max-height: 360px; overflow:auto; }
 
-.stock { display:flex; justify-content:space-between; align-items:center; padding:8px 6px; border-bottom: 1px solid #f0f0f0; }
-.stock:last-child { border-bottom: none; }
-.stock .ticker { font-weight: 700; margin-right:8px; width: 70px; }
-.stock .price { font-weight: 600; }
-.stock button { padding: 6px 10px; border-radius:6px; border: none; cursor:pointer; }
-.btn-sub { background: #0b76ef; color: #fff; }
-.btn-unsub { background: #ddd; color: #333; }
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --card-bg-color: #2a2a2a;
+    --text-color: #eeeeee;
+    --muted-text-color: #999999;
+    --border-color: #3a3a3a;
+    --shadow-color: rgba(0, 0, 0, 0.2);
+    --primary-color: #0b76ef;
+    --secondary-color: #3a3a3a;
+    --secondary-text-color: #eeeeee;
+}
 
-#feed .feed-item { padding:6px 8px; border-bottom:1px solid #f2f2f2; display:flex; justify-content:space-between; align-items:center; }
-.feed-item .meta { color:#555; font-size:13px; }
-small { color:#777; }
-footer { margin-top:14px; text-align:center; }
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+    background: var(--bg-color);
+    transition: background 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+#loginArea, #loggedIn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#emailInput {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+}
+
+#loginBtn, #logoutBtn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    background: var(--primary-color);
+    color: var(--primary-text-color);
+    font-weight: 600;
+}
+
+#logoutBtn {
+    background: var(--secondary-color);
+    color: var(--secondary-text-color);
+}
+
+.hidden {
+    display: none !important;
+}
+
+#loggedInAs {
+    color: var(--muted-text-color);
+    font-size: 14px;
+}
+
+#theme-toggle {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+}
+
+#theme-toggle .sun { display: none; }
+#theme-toggle .moon { display: block; }
+
+[data-theme="dark"] #theme-toggle .sun { display: block; }
+[data-theme="dark"] #theme-toggle .moon { display: none; }
+
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.card {
+    background: var(--card-bg-color);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px var(--shadow-color);
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 20px;
+}
+
+.feed {
+    grid-column: 1 / -1;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.stock-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stock {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stock:last-child {
+    border-bottom: none;
+}
+
+.stock .ticker {
+    font-weight: 700;
+    width: 80px;
+}
+
+.stock .price {
+    font-weight: 600;
+}
+
+.stock button {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-sub {
+    background: var(--primary-color);
+    color: var(--primary-text-color);
+}
+
+.btn-unsub {
+    background: var(--secondary-color);
+    color: var(--secondary-text-color);
+}
+
+#feed .feed-item {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.feed-item .meta {
+    color: var(--muted-text-color);
+    font-size: 12px;
+}
+
+footer {
+    margin-top: 2rem;
+    text-align: center;
+    color: var(--muted-text-color);
+    font-size: 14px;
+}
+
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    .container {
+        padding: 0 10px;
+    }
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 20px;
+    }
+    #loginArea {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+    #emailInput, #loginBtn {
+        width: calc(100% - 24px);
+    }
+}

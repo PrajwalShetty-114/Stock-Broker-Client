@@ -1,45 +1,63 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>Stock Broker Client Dashboard - Demo</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <link href="styles.css" rel="stylesheet" />
+    <meta charset="utf-8" />
+    <title>Stack Escrow - Live Stock Updates</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet" />
 </head>
 <body>
-  <div class="container">
+<div class="container">
     <header>
-      <h1>Stock Broker Client Dashboard (Demo)</h1>
-      <div id="loginArea">
-        <input id="emailInput" type="email" placeholder="Enter your email" />
-        <button id="loginBtn">Login</button>
-        <span id="loggedInAs" class="muted"></span>
-      </div>
+        <div class="logo">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="32" height="32" rx="8" fill="var(--primary-color)"/>
+                <path d="M10 22V10L16 16L22 10V22" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h1>Stack Escrow</h1>
+        </div>
+        <div class="header-actions">
+            <div id="loginArea">
+                <input id="emailInput" type="email" placeholder="Enter your email" />
+                <button id="loginBtn">Login</button>
+            </div>
+            <div id="loggedIn" class="hidden">
+                <span id="loggedInAs" class="muted"></span>
+                <button id="logoutBtn">Logout</button>
+            </div>
+            <button id="theme-toggle">
+                <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+        </div>
     </header>
 
     <main>
-      <section class="controls">
-        <h2>Available Stocks</h2>
-        <div id="availableStocks" class="stock-list"></div>
-      </section>
+        <section class="card available-stocks">
+            <h2>Available Stocks</h2>
+            <div id="availableStocks" class="stock-list"></div>
+        </section>
 
-      <section class="subscriptions">
-        <h2>Your Subscriptions</h2>
-        <div id="subscriptionsList" class="stock-list"></div>
-      </section>
+        <section class="card subscriptions">
+            <h2>Your Subscriptions</h2>
+            <div id="subscriptionsList" class="stock-list"></div>
+        </section>
 
-      <section class="feed">
-        <h2>Live Price Feed</h2>
-        <div id="feed"></div>
-      </section>
+        <section class="card feed">
+            <h2>Live Price Feed</h2>
+            <div id="feed"></div>
+        </section>
     </main>
 
     <footer>
-      <small>Open two browser windows (different tabs) and login with different emails to simulate multiple users. Prices are randomly generated every second.</small>
+        <p>Open two browser windows (different tabs) and login with different emails to simulate multiple users. Prices are randomly generated every second.</p>
     </footer>
-  </div>
+</div>
 
-  <script src="/socket.io/socket.io.js"></script>
-  <script src="script.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
